@@ -16,6 +16,7 @@ serve(async (req) => {
     
     const appId = Deno.env.get('CASHFREE_APP_ID');
     const apiKey = Deno.env.get('CASHFREE_API_KEY');
+    const environment = Deno.env.get('CASHFREE_ENV') || 'sandbox'; // Default to sandbox
 
     if (!appId || !apiKey) {
       console.error('Cashfree credentials not found');
@@ -27,6 +28,11 @@ serve(async (req) => {
         }
       );
     }
+
+    // Use correct API URL based on environment
+    const apiUrl = environment === 'production' 
+      ? 'https://api.cashfree.com/pg/orders'
+      : 'https://sandbox.cashfree.com/pg/orders';
 
     // Create order with Cashfree
     const orderData = {
@@ -45,8 +51,9 @@ serve(async (req) => {
     };
 
     console.log('Creating Cashfree order:', orderData);
+    console.log('Using environment:', environment);
 
-    const response = await fetch('https://api.cashfree.com/pg/orders', {
+    const response = await fetch(apiUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -74,7 +81,8 @@ serve(async (req) => {
     return new Response(
       JSON.stringify({
         paymentSessionId: responseData.payment_session_id,
-        orderId: responseData.order_id
+        orderId: responseData.order_id,
+        environment: environment
       }),
       { 
         status: 200, 

@@ -86,7 +86,7 @@ export default function PaymentDialog({
       if (data.paymentSessionId) {
         // @ts-ignore - Cashfree SDK is loaded via script tag
         const cashfree = window.Cashfree({
-          mode: "production" // Use "sandbox" for testing
+          mode: data.environment || "sandbox"
         });
         
         const checkoutOptions = {
