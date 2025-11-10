@@ -69,7 +69,8 @@ export default function PaymentDialog({
       const { data, error } = await supabase.functions.invoke('create-cashfree-order', {
         body: {
           amount: totalAmount,
-          orderId: orderId
+          orderId,
+          returnUrl: `${window.location.origin}/payment-success?order_id=${orderId}`,
         }
       });
 
@@ -82,14 +83,14 @@ export default function PaymentDialog({
 
       console.log('Payment order created:', data);
 
-      // Use Cashfree SDK (production) to open checkout
+      // Use Cashfree SDK to open checkout with the correct environment
       if (data.paymentSessionId) {
         // @ts-ignore - Cashfree SDK is loaded via script tag
-        const cashfree = window.Cashfree({ mode: "production" });
+        const cashfree = window.Cashfree({ mode: data.env === 'sandbox' ? 'sandbox' : 'production' });
         const checkoutOptions = {
           paymentSessionId: data.paymentSessionId,
           returnUrl: `${window.location.origin}/payment-success?order_id=${data.orderId}`
-        };
+        } as const;
         cashfree.checkout(checkoutOptions);
       } else {
         toast.error("Payment session not received. Please try again.");

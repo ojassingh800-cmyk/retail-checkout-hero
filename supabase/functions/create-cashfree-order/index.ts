@@ -12,10 +12,13 @@ serve(async (req) => {
   }
 
   try {
-    const { amount, orderId } = await req.json();
-    
+    const body = await req.json().catch(() => ({}));
+    const { amount, orderId, returnUrl } = body || {};
+
     const appId = Deno.env.get('CASHFREE_APP_ID');
     const apiKey = Deno.env.get('CASHFREE_API_KEY');
+    const env = (Deno.env.get('CASHFREE_ENV') || 'sandbox').toLowerCase();
+    const isSandbox = env !== 'production';
 
     if (!appId || !apiKey) {
       console.error('Cashfree credentials not found');
@@ -28,6 +31,9 @@ serve(async (req) => {
       );
     }
 
+    const origin = req.headers.get('origin') || undefined;
+    const effectiveReturnUrl = returnUrl || (origin ? `${origin}/payment-success?order_id=${orderId}` : undefined) || `${new URL(req.url).origin}/payment-success?order_id=${orderId}`;
+
     // Create order with Cashfree
     const orderData = {
       order_id: orderId,
@@ -39,14 +45,18 @@ serve(async (req) => {
         customer_email: "customer@example.com"
       },
       order_meta: {
-        return_url: `${req.headers.get('origin')}/`,
+        return_url: effectiveReturnUrl,
         notify_url: `${Deno.env.get('SUPABASE_URL')}/functions/v1/cashfree-webhook`
       }
-    };
+    } as const;
 
     console.log('Creating Cashfree order:', orderData);
 
-    const response = await fetch('https://api.cashfree.com/pg/orders', {
+    const baseApi = isSandbox
+      ? 'https://sandbox.cashfree.com/pg/orders'
+      : 'https://api.cashfree.com/pg/orders';
+
+    const response = await fetch(baseApi, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -71,11 +81,15 @@ serve(async (req) => {
       );
     }
 
-    // Build Cashfree hosted checkout URL for direct redirect
-    const paymentUrl = `https://payments.cashfree.com/order/#/${responseData.payment_session_id}`;
+    // Build hosted checkout URL for optional redirect (mostly for fallback)
+    const paymentsHost = isSandbox
+      ? 'https://payments-test.cashfree.com'
+      : 'https://payments.cashfree.com';
+    const paymentUrl = `${paymentsHost}/order/#/${responseData.payment_session_id}`;
 
     return new Response(
       JSON.stringify({
+        env: isSandbox ? 'sandbox' : 'production',
         paymentSessionId: responseData.payment_session_id,
         orderId: responseData.order_id,
         paymentUrl
