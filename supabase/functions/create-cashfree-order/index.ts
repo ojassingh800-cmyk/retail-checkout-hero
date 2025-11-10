@@ -14,9 +14,16 @@ serve(async (req) => {
   try {
     const { amount, orderId } = await req.json();
     
-    const appId = Deno.env.get('CASHFREE_APP_ID');
-    const apiKey = Deno.env.get('CASHFREE_API_KEY');
     const environment = Deno.env.get('CASHFREE_ENV') || 'sandbox'; // Default to sandbox
+
+    // Pick credentials based on environment (supports env-specific keys)
+    const appId = environment === 'production'
+      ? Deno.env.get('CASHFREE_APP_ID')
+      : (Deno.env.get('CASHFREE_APP_ID_SANDBOX') || Deno.env.get('CASHFREE_APP_ID'));
+
+    const apiKey = environment === 'production'
+      ? Deno.env.get('CASHFREE_API_KEY')
+      : (Deno.env.get('CASHFREE_API_KEY_SANDBOX') || Deno.env.get('CASHFREE_API_KEY'));
 
     if (!appId || !apiKey) {
       console.error('Cashfree credentials not found');
@@ -78,11 +85,17 @@ serve(async (req) => {
       );
     }
 
+    // Build hosted checkout URL for redirect (like before)
+    const paymentUrl = environment === 'production'
+      ? `https://payments.cashfree.com/order/#/${responseData.payment_session_id}`
+      : `https://sandbox.cashfree.com/pg/view/pay/${responseData.payment_session_id}`;
+
     return new Response(
       JSON.stringify({
         paymentSessionId: responseData.payment_session_id,
         orderId: responseData.order_id,
-        environment: environment
+        environment: environment,
+        paymentUrl
       }),
       { 
         status: 200, 
