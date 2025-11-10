@@ -1,1 +1,4 @@
 project_id = "dxuslvmkfkhkauvmchpd"
+
+[functions.create-cashfree-order]
+verify_jwt = false
