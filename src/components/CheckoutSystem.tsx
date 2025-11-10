@@ -676,7 +676,7 @@ const PRODUCTS: Product[] = [
   { barcode: "632", name: "Dove Conditioner (180ml)", price: 345 },
   { barcode: "633", name: "Tresemme Conditioner (190ml)", price: 425 },
   { barcode: "634", name: "Hair Oil (200ml)", price: 145 },
-  { barcode:="635", name: "Parachute Coconut Oil (200ml)", price: 125 },
+  { barcode: "635", name: "Parachute Coconut Oil (200ml)", price: 125 },
   { barcode: "636", name: "Bajaj Almond Oil (200ml)", price: 165 },
   { barcode: "637", name: "Dabur Amla Oil (200ml)", price: 145 },
   { barcode: "638", name: "Vatika Hair Oil (200ml)", price: 135 },
