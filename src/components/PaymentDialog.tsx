@@ -82,11 +82,21 @@ export default function PaymentDialog({
 
       console.log('Payment order created:', data);
 
-      // Redirect to Cashfree payment page
-      if (data.paymentUrl) {
-        window.location.href = data.paymentUrl;
+      // Use Cashfree SDK to open checkout
+      if (data.paymentSessionId) {
+        // @ts-ignore - Cashfree SDK is loaded via script tag
+        const cashfree = window.Cashfree({
+          mode: "production" // Use "sandbox" for testing
+        });
+        
+        const checkoutOptions = {
+          paymentSessionId: data.paymentSessionId,
+          returnUrl: `${window.location.origin}/payment-success?order_id=${data.orderId}`
+        };
+        
+        cashfree.checkout(checkoutOptions);
       } else {
-        toast.error("Payment URL not received. Please try again.");
+        toast.error("Payment session not received. Please try again.");
         setProcessing(false);
       }
       

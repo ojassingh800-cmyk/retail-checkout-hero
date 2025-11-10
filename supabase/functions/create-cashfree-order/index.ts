@@ -71,14 +71,10 @@ serve(async (req) => {
       );
     }
 
-    // Construct Cashfree checkout URL with payment session ID
-    const checkoutUrl = `https://payments.cashfree.com/order/#/${responseData.payment_session_id}`;
-    
     return new Response(
       JSON.stringify({
         paymentSessionId: responseData.payment_session_id,
-        orderId: responseData.order_id,
-        paymentUrl: checkoutUrl
+        orderId: responseData.order_id
       }),
       { 
         status: 200, 
