@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { CreditCard, Wallet, Smartphone, Check } from "lucide-react";
 import { toast } from "sonner";
 import SuccessPopup from "./SuccessPopup";
+import { supabase } from "@/integrations/supabase/client";
 
 interface PaymentDialogProps {
   open: boolean;
@@ -60,19 +61,40 @@ export default function PaymentDialog({
 
     setProcessing(true);
     
-    // Simulate payment processing
-    setTimeout(() => {
-      setProcessing(false);
-      onOpenChange(false);
-      setShowSuccess(true);
+    try {
+      // Generate unique order ID
+      const orderId = `ORDER_${Date.now()}`;
       
-      // Reset after success popup
-      setTimeout(() => {
-        setShowSuccess(false);
-        onSuccess();
-        setSelectedMethod(null);
-      }, 3000);
-    }, 1500);
+      // Call edge function to create Cashfree order
+      const { data, error } = await supabase.functions.invoke('create-cashfree-order', {
+        body: {
+          amount: totalAmount,
+          orderId: orderId
+        }
+      });
+
+      if (error) {
+        console.error('Error creating payment order:', error);
+        toast.error("Failed to initiate payment. Please try again.");
+        setProcessing(false);
+        return;
+      }
+
+      console.log('Payment order created:', data);
+
+      // Redirect to Cashfree payment page
+      if (data.paymentUrl) {
+        window.location.href = data.paymentUrl;
+      } else {
+        toast.error("Payment URL not received. Please try again.");
+        setProcessing(false);
+      }
+      
+    } catch (error) {
+      console.error('Payment error:', error);
+      toast.error("Something went wrong. Please try again.");
+      setProcessing(false);
+    }
   };
 
   return (
