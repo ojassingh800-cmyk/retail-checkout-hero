@@ -35,17 +35,17 @@ export default function Admin() {
   ];
 
   return (
-    <div className="min-h-screen gradient-primary relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       {/* Background effects */}
-      <div className="absolute top-20 right-10 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-10 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute top-20 right-10 w-64 h-64 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 left-10 w-80 h-80 bg-cyan-400/10 dark:bg-cyan-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
 
       <div className="relative z-10 container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <Button
             variant="ghost"
-            className="text-white hover:bg-white/10"
+            className="hover:bg-secondary"
             onClick={() => navigate("/")}
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -54,7 +54,7 @@ export default function Admin() {
           <motion.h1
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl font-bold text-white"
+            className="text-3xl font-display font-bold text-foreground"
           >
             Admin Dashboard
           </motion.h1>
@@ -70,13 +70,15 @@ export default function Admin() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card className="glass p-6 hover:scale-105 transition-transform">
+              <Card className="glass-strong p-6 hover:scale-105 hover:shadow-medium transition-all">
                 <div className="flex items-center justify-between mb-4">
-                  <stat.icon className="h-8 w-8 text-accent" />
+                  <div className="h-12 w-12 rounded-xl bg-gradient-primary flex items-center justify-center shadow-soft">
+                    <stat.icon className="h-6 w-6 text-white" />
+                  </div>
                   <span className={`text-sm font-semibold ${stat.color}`}>{stat.change}</span>
                 </div>
-                <h3 className="text-white/60 text-sm mb-1">{stat.title}</h3>
-                <p className="text-3xl font-bold text-white">{stat.value}</p>
+                <h3 className="text-muted-foreground text-sm mb-1">{stat.title}</h3>
+                <p className="text-3xl font-display font-bold text-foreground">{stat.value}</p>
               </Card>
             </motion.div>
           ))}
@@ -90,8 +92,8 @@ export default function Admin() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.4 }}
           >
-            <Card className="glass p-6">
-              <h2 className="text-xl font-bold text-white mb-6">Weekly Sales</h2>
+            <Card className="glass-strong p-6 shadow-medium">
+              <h2 className="text-xl font-display font-bold text-foreground mb-6">Weekly Sales</h2>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={salesData}>
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
@@ -123,8 +125,8 @@ export default function Admin() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.6 }}
           >
-            <Card className="glass p-6">
-              <h2 className="text-xl font-bold text-white mb-6">Top Products</h2>
+            <Card className="glass-strong p-6 shadow-medium">
+              <h2 className="text-xl font-display font-bold text-foreground mb-6">Top Products</h2>
               <ResponsiveContainer width="100%" height={300}>
                 <PieChart>
                   <Pie
@@ -155,9 +157,9 @@ export default function Admin() {
                   <div key={index} className="flex items-center justify-between text-sm">
                     <div className="flex items-center gap-2">
                       <div className="h-3 w-3 rounded-full" style={{ backgroundColor: product.color }} />
-                      <span className="text-white/80">{product.name}</span>
+                      <span className="text-muted-foreground">{product.name}</span>
                     </div>
-                    <span className="text-white font-semibold">{product.value}%</span>
+                    <span className="text-foreground font-semibold">{product.value}%</span>
                   </div>
                 ))}
               </div>
@@ -172,7 +174,7 @@ export default function Admin() {
           transition={{ delay: 0.8 }}
           className="mt-8 flex justify-center"
         >
-          <Button className="gradient-accent text-white px-8 py-6 rounded-2xl neon-glow">
+          <Button className="gradient-primary text-white px-8 py-6 rounded-2xl shadow-large hover:shadow-xl transition-all">
             Export Sales Report
           </Button>
         </motion.div>

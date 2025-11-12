@@ -69,12 +69,12 @@ export default function PaymentSuccess() {
   };
 
   return (
-    <div className="min-h-screen gradient-primary relative overflow-hidden flex items-center justify-center p-4">
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 flex items-center justify-center p-4">
       {showConfetti && <Confetti recycle={false} numberOfPieces={500} />}
       
       {/* Background effects */}
-      <div className="absolute top-20 right-10 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-10 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute top-20 right-10 w-64 h-64 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 left-10 w-80 h-80 bg-cyan-400/10 dark:bg-cyan-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.8 }}
@@ -82,7 +82,7 @@ export default function PaymentSuccess() {
         transition={{ duration: 0.5 }}
         className="relative z-10 max-w-2xl w-full"
       >
-        <Card className="glass p-8 md:p-12">
+        <Card className="glass-strong p-8 md:p-12 shadow-large">
           {/* Success Icon */}
           <motion.div
             initial={{ scale: 0 }}
@@ -92,8 +92,8 @@ export default function PaymentSuccess() {
           >
             <div className="relative">
               <div className="absolute inset-0 bg-success/20 rounded-full animate-ping" />
-              <div className="relative bg-success/10 p-6 rounded-full neon-glow">
-                <CheckCircle2 className="h-20 w-20 text-success" />
+              <div className="relative bg-gradient-accent p-6 rounded-full shadow-large">
+                <CheckCircle2 className="h-20 w-20 text-white" />
               </div>
             </div>
           </motion.div>
@@ -105,8 +105,8 @@ export default function PaymentSuccess() {
             transition={{ delay: 0.4 }}
             className="text-center mb-8"
           >
-            <h1 className="text-4xl font-bold text-white mb-3">Payment Successful!</h1>
-            <p className="text-white/80 text-lg">Thank you for shopping with Lovable</p>
+            <h1 className="text-4xl font-display font-bold text-foreground mb-3">Payment Successful!</h1>
+            <p className="text-muted-foreground text-lg">Thank you for shopping with us</p>
           </motion.div>
 
           {/* Amount */}
@@ -114,10 +114,10 @@ export default function PaymentSuccess() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
-            className="bg-secondary/50 rounded-2xl p-6 mb-8"
+            className="bg-secondary/50 rounded-2xl p-6 mb-8 shadow-soft"
           >
-            <p className="text-white/60 text-sm text-center mb-2">Amount Paid</p>
-            <p className="text-5xl font-bold text-success text-center">₹{total.toFixed(2)}</p>
+            <p className="text-muted-foreground text-sm text-center mb-2">Amount Paid</p>
+            <p className="text-5xl font-display font-bold text-success text-center">₹{total.toFixed(2)}</p>
           </motion.div>
 
           {/* Items List */}
@@ -128,12 +128,12 @@ export default function PaymentSuccess() {
               transition={{ delay: 0.8 }}
               className="mb-8"
             >
-              <h3 className="text-white font-semibold mb-4">Items Purchased</h3>
+              <h3 className="text-foreground font-semibold mb-4">Items Purchased</h3>
               <div className="space-y-2 max-h-40 overflow-y-auto">
                 {cart.map((item: any, index: number) => (
-                  <div key={index} className="flex justify-between text-white/80 text-sm">
+                  <div key={index} className="flex justify-between text-muted-foreground text-sm">
                     <span>{item.name} x {item.quantity}</span>
-                    <span>₹{(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="font-medium text-foreground">₹{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export default function PaymentSuccess() {
           >
             <Button
               onClick={downloadReceipt}
-              className="flex-1 gradient-accent text-white rounded-xl py-6"
+              className="flex-1 gradient-accent text-white rounded-xl py-6 shadow-medium hover:shadow-large transition-all"
               size="lg"
             >
               <Download className="mr-2 h-5 w-5" />
@@ -158,7 +158,7 @@ export default function PaymentSuccess() {
             <Button
               onClick={() => navigate("/checkout")}
               variant="outline"
-              className="flex-1 glass text-white border-white/30 rounded-xl py-6 hover:bg-white/10"
+              className="flex-1 glass-strong rounded-xl py-6 hover:bg-secondary transition-all"
               size="lg"
             >
               <Home className="mr-2 h-5 w-5" />
@@ -166,7 +166,7 @@ export default function PaymentSuccess() {
             </Button>
           </motion.div>
 
-          <p className="text-center text-white/40 text-xs mt-6">
+          <p className="text-center text-muted-foreground text-xs mt-6">
             Receipt ID: {Date.now()} | {new Date().toLocaleString()}
           </p>
         </Card>

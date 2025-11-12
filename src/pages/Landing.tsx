@@ -7,13 +7,13 @@ export default function Landing() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Animated gradient background */}
-      <div className="absolute inset-0 gradient-primary opacity-90" />
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      {/* Mesh gradient overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-100/20 via-transparent to-transparent dark:from-blue-900/10" />
       
-      {/* Animated circles */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-accent/20 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse delay-1000" />
+      {/* Floating orbs */}
+      <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-400/10 dark:bg-cyan-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
       
       <div className="relative z-10 container mx-auto px-4 py-20 flex flex-col items-center justify-center min-h-screen text-center">
         <motion.div
@@ -27,10 +27,10 @@ export default function Landing() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-            className="inline-flex items-center gap-2 glass px-6 py-3 rounded-full neon-glow"
+            className="inline-flex items-center gap-2 glass-strong px-6 py-3 rounded-full shadow-soft"
           >
-            <Sparkles className="h-5 w-5 text-accent" />
-            <span className="text-sm font-semibold text-foreground">Lovable Smart Checkout</span>
+            <Sparkles className="h-5 w-5 text-primary" />
+            <span className="text-sm font-semibold text-foreground">Smart Checkout System</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -38,7 +38,7 @@ export default function Landing() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="text-5xl md:text-7xl font-bold text-white leading-tight"
+            className="text-5xl md:text-7xl font-display font-bold text-foreground leading-tight"
           >
             Touchless Smart Checkout
             <br />
@@ -50,7 +50,7 @@ export default function Landing() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
-            className="text-xl md:text-2xl text-white/90 max-w-2xl mx-auto"
+            className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto"
           >
             Experience the future of retail with RFID scanning, real-time updates, and seamless payments
           </motion.p>
@@ -64,7 +64,7 @@ export default function Landing() {
           >
             <Button
               size="lg"
-              className="gradient-accent text-white px-8 py-6 text-lg rounded-2xl neon-glow hover:scale-105 transition-transform"
+              className="gradient-primary text-white px-8 py-6 text-lg rounded-2xl shadow-large hover:scale-105 hover:shadow-xl transition-all"
               onClick={() => navigate("/checkout")}
             >
               <Scan className="mr-2 h-5 w-5" />
@@ -73,7 +73,7 @@ export default function Landing() {
             <Button
               size="lg"
               variant="outline"
-              className="glass text-white border-white/30 px-8 py-6 text-lg rounded-2xl hover:bg-white/10"
+              className="glass-strong border-2 px-8 py-6 text-lg rounded-2xl hover:bg-secondary transition-all"
               onClick={() => navigate("/admin")}
             >
               Admin Dashboard
@@ -97,11 +97,13 @@ export default function Landing() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 1.2 + i * 0.1 }}
-                className="glass p-6 rounded-2xl hover:scale-105 transition-transform"
+                className="glass-strong p-8 rounded-2xl hover:scale-105 hover:shadow-medium transition-all"
               >
-                <feature.icon className="h-12 w-12 text-accent mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-white mb-2">{feature.title}</h3>
-                <p className="text-white/80">{feature.desc}</p>
+                <div className="h-14 w-14 rounded-2xl bg-gradient-primary flex items-center justify-center mx-auto mb-4 shadow-medium">
+                  <feature.icon className="h-7 w-7 text-white" />
+                </div>
+                <h3 className="text-xl font-display font-semibold text-foreground mb-2">{feature.title}</h3>
+                <p className="text-muted-foreground">{feature.desc}</p>
               </motion.div>
             ))}
           </motion.div>

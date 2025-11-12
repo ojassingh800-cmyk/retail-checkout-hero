@@ -107,17 +107,17 @@ export default function Checkout() {
   };
 
   return (
-    <div className="min-h-screen gradient-primary relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       {/* Background effects */}
-      <div className="absolute top-20 right-10 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-10 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="absolute top-20 right-10 w-64 h-64 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 left-10 w-80 h-80 bg-cyan-400/10 dark:bg-cyan-500/5 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
 
       <div className="relative z-10 container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <Button
             variant="ghost"
-            className="text-white hover:bg-white/10"
+            className="hover:bg-secondary"
             onClick={() => navigate("/")}
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -126,7 +126,7 @@ export default function Checkout() {
           <motion.h1
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-3xl font-bold text-white text-center"
+            className="text-3xl font-display font-bold text-foreground text-center"
           >
             Smart Checkout
           </motion.h1>
@@ -141,9 +141,9 @@ export default function Checkout() {
             className="space-y-6"
           >
             {/* Scanner */}
-            <Card className="glass p-6">
-              <h2 className="text-xl font-bold text-white mb-4 flex items-center">
-                <Scan className="mr-2 h-5 w-5 text-accent" />
+            <Card className="glass-strong p-6 shadow-medium">
+              <h2 className="text-xl font-display font-semibold text-foreground mb-4 flex items-center">
+                <Scan className="mr-2 h-5 w-5 text-primary" />
                 Scan Product
               </h2>
               <div className="flex gap-3">
@@ -153,19 +153,19 @@ export default function Checkout() {
                   value={barcode}
                   onChange={(e) => setBarcode(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && handleScan()}
-                  className="glass text-white placeholder:text-white/50 border-white/20"
+                  className="glass"
                 />
-                <Button onClick={handleScan} className="gradient-accent text-white neon-glow">
+                <Button onClick={handleScan} className="gradient-primary text-white shadow-medium hover:shadow-large transition-all">
                   <Scan className="h-4 w-4" />
                 </Button>
               </div>
             </Card>
 
             {/* Cart Items */}
-            <Card className="glass p-6 max-h-[500px] overflow-y-auto">
+            <Card className="glass-strong p-6 max-h-[500px] overflow-y-auto shadow-medium">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-bold text-white flex items-center">
-                  <ShoppingCart className="mr-2 h-5 w-5 text-accent" />
+                <h2 className="text-xl font-display font-semibold text-foreground flex items-center">
+                  <ShoppingCart className="mr-2 h-5 w-5 text-primary" />
                   Cart ({cart.length})
                 </h2>
                 {cart.length > 0 && (
@@ -173,7 +173,7 @@ export default function Checkout() {
                     variant="ghost"
                     size="sm"
                     onClick={clearCart}
-                    className="text-white/80 hover:text-white hover:bg-white/10"
+                    className="hover:bg-secondary"
                   >
                     <Trash2 className="h-4 w-4 mr-2" />
                     Clear
@@ -183,7 +183,7 @@ export default function Checkout() {
 
               <AnimatePresence>
                 {cart.length === 0 ? (
-                  <p className="text-white/60 text-center py-8">Cart is empty. Start scanning!</p>
+                  <p className="text-muted-foreground text-center py-8">Cart is empty. Start scanning!</p>
                 ) : (
                   <div className="space-y-3">
                     {cart.map((item) => (
@@ -196,28 +196,28 @@ export default function Checkout() {
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex-1">
-                            <p className="font-medium text-white">{item.name}</p>
-                            <p className="text-sm text-white/60">₹{item.price} each</p>
+                            <p className="font-medium text-foreground">{item.name}</p>
+                            <p className="text-sm text-muted-foreground">₹{item.price} each</p>
                           </div>
                           <div className="flex items-center gap-3">
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => updateQuantity(item.barcode, -1)}
-                              className="h-8 w-8 p-0 text-white hover:bg-white/10"
+                              className="h-8 w-8 p-0 hover:bg-secondary"
                             >
                               <Minus className="h-4 w-4" />
                             </Button>
-                            <Badge className="bg-accent text-white px-3">{item.quantity}</Badge>
+                            <Badge className="bg-primary text-primary-foreground px-3">{item.quantity}</Badge>
                             <Button
                               size="sm"
                               variant="ghost"
                               onClick={() => updateQuantity(item.barcode, 1)}
-                              className="h-8 w-8 p-0 text-white hover:bg-white/10"
+                              className="h-8 w-8 p-0 hover:bg-secondary"
                             >
                               <Plus className="h-4 w-4" />
                             </Button>
-                            <p className="text-white font-bold w-20 text-right">
+                            <p className="text-foreground font-bold w-20 text-right">
                               ₹{(item.price * item.quantity).toFixed(2)}
                             </p>
                             <Button
@@ -244,33 +244,33 @@ export default function Checkout() {
             animate={{ opacity: 1, x: 0 }}
             className="space-y-6"
           >
-            <Card className="glass p-8 sticky top-8">
-              <h2 className="text-2xl font-bold text-white mb-6">Order Summary</h2>
+            <Card className="glass-strong p-8 sticky top-8 shadow-large">
+              <h2 className="text-2xl font-display font-bold text-foreground mb-6">Order Summary</h2>
               
-              <Separator className="bg-white/20 my-6" />
+              <Separator className="my-6" />
               
               <div className="space-y-4 mb-8">
-                <div className="flex justify-between text-white/80">
+                <div className="flex justify-between text-muted-foreground">
                   <span>Subtotal</span>
-                  <span>₹<CountUp end={total} duration={0.5} decimals={2} /></span>
+                  <span className="font-medium text-foreground">₹<CountUp end={total} duration={0.5} decimals={2} /></span>
                 </div>
-                <div className="flex justify-between text-white/80">
+                <div className="flex justify-between text-muted-foreground">
                   <span>Tax (0%)</span>
-                  <span>₹0.00</span>
+                  <span className="font-medium text-foreground">₹0.00</span>
                 </div>
               </div>
 
-              <Separator className="bg-white/20 my-6" />
+              <Separator className="my-6" />
 
               <div className="flex justify-between items-center mb-8">
-                <span className="text-2xl font-bold text-white">Total</span>
-                <span className="text-4xl font-bold text-accent">
+                <span className="text-2xl font-display font-bold text-foreground">Total</span>
+                <span className="text-4xl font-display font-bold text-primary">
                   ₹<CountUp end={total} duration={0.5} decimals={2} />
                 </span>
               </div>
 
               <Button
-                className="w-full gradient-accent text-white py-6 text-lg rounded-2xl neon-glow"
+                className="w-full gradient-primary text-white py-6 text-lg rounded-2xl shadow-large hover:shadow-xl transition-all"
                 size="lg"
                 disabled={cart.length === 0}
                 onClick={() => setShowPayment(true)}
@@ -279,7 +279,7 @@ export default function Checkout() {
                 Proceed to Payment
               </Button>
 
-              <p className="text-center text-white/60 text-sm mt-4">
+              <p className="text-center text-muted-foreground text-sm mt-4">
                 Secure checkout powered by Cashfree
               </p>
             </Card>
