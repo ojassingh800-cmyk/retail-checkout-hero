@@ -30,7 +30,7 @@ export default function Landing() {
             className="inline-flex items-center gap-2 glass-strong px-6 py-3 rounded-full shadow-soft"
           >
             <Sparkles className="h-5 w-5 text-primary" />
-            <span className="text-sm font-semibold text-foreground">Smart Checkout System</span>
+            <span className="text-sm font-semibold text-foreground">CartX</span>
           </motion.div>
 
           {/* Main Heading */}
@@ -42,7 +42,7 @@ export default function Landing() {
           >
             Touchless Smart Checkout
             <br />
-            <span className="text-gradient">Powered by IoT</span>
+            <span className="text-gradient">Powered by CartX</span>
           </motion.h1>
 
           {/* Subtitle */}
@@ -60,23 +60,15 @@ export default function Landing() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8"
+            className="mt-8"
           >
             <Button
               size="lg"
-              className="gradient-primary text-white px-8 py-6 text-lg rounded-2xl shadow-large hover:scale-105 hover:shadow-xl transition-all"
+              className="gradient-primary text-white px-12 py-7 text-xl rounded-2xl shadow-large hover:scale-105 hover:shadow-xl transition-all"
               onClick={() => navigate("/checkout")}
             >
-              <Scan className="mr-2 h-5 w-5" />
+              <Scan className="mr-3 h-6 w-6" />
               Start Scanning
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="glass-strong border-2 px-8 py-6 text-lg rounded-2xl hover:bg-secondary transition-all"
-              onClick={() => navigate("/admin")}
-            >
-              Admin Dashboard
             </Button>
           </motion.div>
 

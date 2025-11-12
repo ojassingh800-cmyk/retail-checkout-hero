@@ -128,7 +128,7 @@ export default function Checkout() {
             animate={{ opacity: 1, y: 0 }}
             className="text-3xl font-display font-bold text-foreground text-center"
           >
-            Smart Checkout
+            CartX Checkout
           </motion.h1>
           <div className="w-20" /> {/* Spacer */}
         </div>
