@@ -23,7 +23,7 @@ export default function SuccessPopup({ open, amount }: SuccessPopupProps) {
           
           <h2 className="text-2xl font-bold mb-2">Payment Successful!</h2>
           <p className="text-muted-foreground mb-6">
-            Thank you for shopping with us
+            Thank you for shopping with CartX
           </p>
           
           <div className="bg-secondary/50 rounded-lg p-4 w-full">

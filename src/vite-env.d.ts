@@ -6,6 +6,8 @@ interface Window {
     checkout: (options: {
       paymentSessionId: string;
       returnUrl?: string;
+      onSuccess?: () => void;
+      onFailure?: () => void;
     }) => void;
   };
 }
