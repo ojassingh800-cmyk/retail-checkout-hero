@@ -6,6 +6,7 @@ interface Window {
     checkout: (options: {
       paymentSessionId: string;
       returnUrl?: string;
+      redirectTarget?: "_modal" | "_self";
       onSuccess?: () => void;
       onFailure?: () => void;
     }) => void;
