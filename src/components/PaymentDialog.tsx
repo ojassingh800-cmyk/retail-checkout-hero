@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,7 @@ import { Card } from "@/components/ui/card";
 import { CreditCard, Wallet, Smartphone, Check } from "lucide-react";
 import { toast } from "sonner";
 import SuccessPopup from "./SuccessPopup";
+import PaymentFailurePopup from "./PaymentFailurePopup";
 import { supabase } from "@/integrations/supabase/client";
 
 interface PaymentDialogProps {
@@ -30,7 +31,31 @@ export default function PaymentDialog({
 }: PaymentDialogProps) {
   const [selectedMethod, setSelectedMethod] = useState<PaymentMethod | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
+  const [showFailure, setShowFailure] = useState(false);
   const [processing, setProcessing] = useState(false);
+
+  // Check URL for payment status on mount
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const orderId = urlParams.get('order_id');
+    const status = urlParams.get('status');
+    
+    if (orderId && status) {
+      // Clear URL params
+      window.history.replaceState({}, '', window.location.pathname);
+      
+      if (status === 'SUCCESS') {
+        setShowSuccess(true);
+        setTimeout(() => {
+          setShowSuccess(false);
+          onSuccess();
+          onOpenChange(false);
+        }, 3000);
+      } else if (status === 'FAILED') {
+        setShowFailure(true);
+      }
+    }
+  }, [onSuccess, onOpenChange]);
 
   const paymentMethods = [
     {
@@ -70,7 +95,7 @@ export default function PaymentDialog({
         body: {
           amount: totalAmount,
           orderId,
-          returnUrl: `${window.location.origin}/payment-success?order_id=${orderId}`,
+          returnUrl: `${window.location.origin}/checkout?order_id=${orderId}&status=SUCCESS`,
         }
       });
 
@@ -89,7 +114,20 @@ export default function PaymentDialog({
         const cashfree = window.Cashfree({ mode: data.env === 'sandbox' ? 'sandbox' : 'production' });
         const checkoutOptions = {
           paymentSessionId: data.paymentSessionId,
-          returnUrl: `${window.location.origin}/payment-success?order_id=${data.orderId}`
+          returnUrl: `${window.location.origin}/checkout?order_id=${data.orderId}&status=SUCCESS`,
+          onSuccess: () => {
+            setShowSuccess(true);
+            setProcessing(false);
+            setTimeout(() => {
+              setShowSuccess(false);
+              onSuccess();
+              onOpenChange(false);
+            }, 3000);
+          },
+          onFailure: () => {
+            setShowFailure(true);
+            setProcessing(false);
+          }
         } as const;
         cashfree.checkout(checkoutOptions);
       } else {
@@ -178,6 +216,17 @@ export default function PaymentDialog({
       </Dialog>
 
       <SuccessPopup open={showSuccess} amount={totalAmount} />
+      <PaymentFailurePopup 
+        open={showFailure} 
+        onRetry={() => {
+          setShowFailure(false);
+          setSelectedMethod(null);
+        }}
+        onClose={() => {
+          setShowFailure(false);
+          onOpenChange(false);
+        }}
+      />
     </>
   );
 }
