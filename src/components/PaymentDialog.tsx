@@ -95,7 +95,7 @@ export default function PaymentDialog({
         body: {
           amount: totalAmount,
           orderId,
-          returnUrl: `${window.location.origin}/checkout?order_id=${orderId}&status=SUCCESS`,
+          returnUrl: `${window.location.origin}/checkout`,
         }
       });
 
@@ -114,7 +114,7 @@ export default function PaymentDialog({
         const cashfree = window.Cashfree({ mode: data.env === 'sandbox' ? 'sandbox' : 'production' });
         const checkoutOptions = {
           paymentSessionId: data.paymentSessionId,
-          returnUrl: `${window.location.origin}/checkout?order_id=${data.orderId}&status=SUCCESS`,
+          redirectTarget: "_modal",
           onSuccess: () => {
             setShowSuccess(true);
             setProcessing(false);
@@ -129,7 +129,14 @@ export default function PaymentDialog({
             setProcessing(false);
           }
         } as const;
-        cashfree.checkout(checkoutOptions);
+        
+        try {
+          cashfree.checkout(checkoutOptions);
+        } catch (error) {
+          console.error('Cashfree checkout error:', error);
+          setProcessing(false);
+          toast.error("Failed to open payment gateway. Please try again.");
+        }
       } else {
         toast.error("Payment session not received. Please try again.");
         setProcessing(false);
