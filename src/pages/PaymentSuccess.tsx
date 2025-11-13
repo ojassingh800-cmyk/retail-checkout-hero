@@ -24,7 +24,7 @@ export default function PaymentSuccess() {
     // Header
     doc.setFontSize(20);
     doc.setFont("helvetica", "bold");
-    doc.text("Lovable Smart Checkout", 105, 20, { align: "center" });
+    doc.text("cartX Smart Checkout", 105, 20, { align: "center" });
     
     doc.setFontSize(12);
     doc.setFont("helvetica", "normal");
@@ -63,7 +63,7 @@ export default function PaymentSuccess() {
     // Footer
     doc.setFontSize(10);
     doc.setFont("helvetica", "italic");
-    doc.text("Thank you for shopping with Lovable!", 105, yPos + 30, { align: "center" });
+    doc.text("Thank you for shopping with cartX!", 105, yPos + 30, { align: "center" });
     
     doc.save(`receipt_${Date.now()}.pdf`);
   };
