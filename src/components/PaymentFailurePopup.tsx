@@ -23,9 +23,9 @@ export default function PaymentFailurePopup({ open, onRetry, onClose }: PaymentF
             </div>
           </div>
           
-          <h2 className="text-2xl font-bold mb-2">Payment Failed</h2>
+          <h2 className="text-2xl font-bold mb-2">Oops! Payment Didn't Go Through</h2>
           <p className="text-muted-foreground mb-6">
-            Your payment could not be processed
+            Your payment could not be processed. Please try again.
           </p>
           
           <div className="bg-secondary/50 rounded-lg p-4 w-full mb-6">

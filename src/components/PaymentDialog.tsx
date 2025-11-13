@@ -33,6 +33,10 @@ export default function PaymentDialog({
   const [showSuccess, setShowSuccess] = useState(false);
   const [showFailure, setShowFailure] = useState(false);
   const [processing, setProcessing] = useState(false);
+  const [paymentData, setPaymentData] = useState<{
+    paymentSessionId: string;
+    env: string;
+  } | null>(null);
 
   // Check URL for payment status on mount
   useEffect(() => {
@@ -108,35 +112,13 @@ export default function PaymentDialog({
 
       console.log('Payment order created:', data);
 
-      // Use Cashfree SDK to open checkout with the correct environment
-      if (data.paymentSessionId) {
-        // @ts-ignore - Cashfree SDK is loaded via script tag
-        const cashfree = window.Cashfree({ mode: data.env === 'sandbox' ? 'sandbox' : 'production' });
-        const checkoutOptions = {
+      // Store payment data for retry
+      if (data.paymentSessionId && data.env) {
+        setPaymentData({
           paymentSessionId: data.paymentSessionId,
-          redirectTarget: "_modal",
-          onSuccess: () => {
-            setShowSuccess(true);
-            setProcessing(false);
-            setTimeout(() => {
-              setShowSuccess(false);
-              onSuccess();
-              onOpenChange(false);
-            }, 3000);
-          },
-          onFailure: () => {
-            setShowFailure(true);
-            setProcessing(false);
-          }
-        } as const;
-        
-        try {
-          cashfree.checkout(checkoutOptions);
-        } catch (error) {
-          console.error('Cashfree checkout error:', error);
-          setProcessing(false);
-          toast.error("Failed to open payment gateway. Please try again.");
-        }
+          env: data.env
+        });
+        openCashfreeCheckout(data.paymentSessionId, data.env);
       } else {
         toast.error("Payment session not received. Please try again.");
         setProcessing(false);
@@ -146,6 +128,47 @@ export default function PaymentDialog({
       console.error('Payment error:', error);
       toast.error("Something went wrong. Please try again.");
       setProcessing(false);
+    }
+  };
+
+  const openCashfreeCheckout = (paymentSessionId: string, env: string) => {
+    try {
+      // @ts-ignore - Cashfree SDK is loaded via script tag
+      const cashfree = window.Cashfree({ mode: env === 'sandbox' ? 'sandbox' : 'production' });
+      const checkoutOptions = {
+        paymentSessionId,
+        redirectTarget: "_modal",
+        onSuccess: () => {
+          setShowSuccess(true);
+          setProcessing(false);
+          setTimeout(() => {
+            setShowSuccess(false);
+            onSuccess();
+            onOpenChange(false);
+          }, 3000);
+        },
+        onFailure: () => {
+          setShowFailure(true);
+          setProcessing(false);
+        }
+      } as const;
+      
+      cashfree.checkout(checkoutOptions);
+    } catch (error) {
+      console.error('Cashfree checkout error:', error);
+      setProcessing(false);
+      toast.error("Failed to open payment gateway. Please try again.");
+    }
+  };
+
+  const handleRetryPayment = () => {
+    setShowFailure(false);
+    if (paymentData) {
+      setProcessing(true);
+      openCashfreeCheckout(paymentData.paymentSessionId, paymentData.env);
+    } else {
+      // If payment data is lost, restart the whole payment process
+      handlePayment();
     }
   };
 
@@ -225,13 +248,10 @@ export default function PaymentDialog({
       <SuccessPopup open={showSuccess} amount={totalAmount} />
       <PaymentFailurePopup 
         open={showFailure} 
-        onRetry={() => {
-          setShowFailure(false);
-          setSelectedMethod(null);
-        }}
+        onRetry={handleRetryPayment}
         onClose={() => {
           setShowFailure(false);
-          onOpenChange(false);
+          setProcessing(false);
         }}
       />
     </>
